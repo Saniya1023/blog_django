@@ -1,0 +1,64 @@
+{% extends "blog/base.html" %}
+{% load static %}
+
+{% block title %}
+Edit Article
+{% endblock %}
+
+{% block content %}
+
+<h2>Edit Article</h2>
+
+<form method="POST">
+
+    {% csrf_token %}
+
+    {{ form.as_p }}
+
+    <hr>
+
+    <label>Tags</label>
+    <br>
+
+    <input
+        type="text"
+        id="tag-input"
+        placeholder="Enter a tag"
+    >
+
+    <button type="button" id="add-tag">
+        Add
+    </button>
+
+    <br><br>
+
+    <!-- Visible tags -->
+    <div id="tags-container"></div>
+
+    <!-- Hidden inputs sent to Django -->
+    <div id="hidden-tags"></div>
+
+    <br>
+
+    <button type="submit">
+        Update Article
+    </button>
+
+</form>
+
+{% endblock %}
+
+
+{% block scripts %}
+
+<script id="existing-tags" type="application/json">
+[
+    {% for tag in article.tags.all %}
+        "{{ tag.name|escapejs }}"{% if not forloop.last %},{% endif %}
+    {% endfor %}
+]
+</script>
+
+<script src="{% static 'blog/js/tags.js' %}"></script>
+
+{% endblock %}

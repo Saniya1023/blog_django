@@ -1,0 +1,50 @@
+{% extends "blog/base.html" %}
+{% load static %}
+
+{% block title %}
+Create Article
+{% endblock %}
+
+{% block content %}
+
+<h2>Create Article</h2>
+
+<form method="POST">
+
+    {% csrf_token %}
+
+    {{ form.as_p }}
+
+    <hr>
+
+    <label>Tags</label>
+    <br>
+
+    <input type="text" id="tag-input" placeholder="Enter a tag">
+
+    <button type="button" id="add-tag">
+        Add
+    </button>
+
+    <br><br>
+
+    <div id="tags-container"></div>
+    
+    <div id="hidden-tags"></div>
+
+    <br>
+
+    <button type="submit">
+        Publish
+    </button>
+
+</form>
+
+{% endblock %}
+
+
+{% block scripts %}
+
+<script src="{% static 'blog/js/tags.js' %}"></script>
+
+{% endblock %}

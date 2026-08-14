@@ -1,0 +1,25 @@
+{% extends "blog/base.html" %}
+
+{% block title %}
+Dashboard
+{% endblock %}
+
+{% block content %}
+
+<h2>Welcome, {{ user.first_name|default:user.username }}!</h2>
+
+<p>This is your dashboard.</p>
+
+<div class="dashboard-actions">
+
+    <a class="dashboard-btn" href="{% url 'create_article' %}">
+        Create Article
+    </a>
+
+    <a class="dashboard-btn" href="{% url 'my_articles' %}">
+        My Articles
+    </a>
+
+</div>
+
+{% endblock %}

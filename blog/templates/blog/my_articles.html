@@ -1,0 +1,72 @@
+{% extends "blog/base.html" %}
+
+{% block title %}
+My Articles
+{% endblock %}
+
+{% block content %}
+
+<h2>My Articles</h2>
+
+{% if articles %}
+
+    {% for article in articles %}
+
+        <article>
+
+            <h3>{{ article.title }}</h3>
+
+            <p>{{ article.content }}</p>
+
+            <p>
+                Category: {{ article.category.name }}
+            </p>
+
+            <p>
+                Tags:
+
+                {% for tag in article.tags.all %}
+                    {{ tag.name }}
+                    {% if not forloop.last %}, {% endif %}
+                {% empty %}
+                    No tags
+                {% endfor %}
+            </p>
+
+            <p>
+                Created: {{ article.created_at }}
+            </p>
+
+            
+
+            <a class="dashboard-btn"  href="{% url 'edit_article' article.id %}">
+                Edit
+            </a>
+
+            <a class="dashboard-btn"  href="{% url 'delete_article' article.id %}">
+                Delete
+            </a>
+
+            <hr>
+
+        </article>
+
+    {% endfor %}
+
+{% else %}
+
+    <div class="empty-state">
+
+        <h3>No Articles Yet</h3>
+
+        <p>You haven't created any articles yet.</p>
+
+        <a class="dashboard-btn" href="{% url 'create_article' %}">
+            Create Your First Article
+        </a>
+
+    </div>
+
+{% endif %}
+
+{% endblock %}

@@ -1,0 +1,62 @@
+{% extends "blog/base.html" %}
+
+{% block title %}
+Home
+{% endblock %}
+
+{% block content %}
+
+<h2>All Articles</h2>
+
+{% if articles %}
+
+    {% for article in articles %}
+
+        <article>
+
+            <h3>{{ article.title }}</h3>
+
+            <p>
+                {{ article.content }}
+            </p>
+
+            <p>
+                Author:
+                {{ article.author.first_name|default:article.author.username }}
+            </p>
+
+            <p>
+                Category:
+                {{ article.category.name }}
+            </p>
+
+            <p>
+                Tags:
+
+                {% for tag in article.tags.all %}
+                    {{ tag.name }}
+                    {% if not forloop.last %}, {% endif %}
+                {% empty %}
+                    No tags
+                {% endfor %}
+
+            </p>
+
+            <p>
+                Created:
+                {{ article.created_at }}
+            </p>
+
+            <hr>
+
+        </article>
+
+    {% endfor %}
+
+{% else %}
+
+    <p>No articles have been published yet.</p>
+
+{% endif %}
+
+{% endblock %}
